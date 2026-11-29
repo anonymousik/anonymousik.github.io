@@ -10,7 +10,7 @@
     "tiktok": {
       "platform": "TikTok",
       "followers": 52,
-      "likes": 388,
+      "likes": 390,
       "views": 18
     },
     "youtube": {
@@ -22,8 +22,8 @@
   },
   "summary": {
     "aggregatedFollowers": 33952,
-    "aggregatedLikes": 238988,
+    "aggregatedLikes": 238990,
     "aggregatedViews": 2013922,
-    "timestamp": "2026-11-28T03:33:11+01:00"
+    "timestamp": "2026-11-29T02:06:15+01:00"
   }
 }
