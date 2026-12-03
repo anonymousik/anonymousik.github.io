@@ -9,7 +9,7 @@
     },
     "tiktok": {
       "platform": "TikTok",
-      "followers": 52,
+      "followers": 53,
       "likes": 391,
       "views": 18
     },
@@ -21,9 +21,9 @@
     }
   },
   "summary": {
-    "aggregatedFollowers": 33952,
+    "aggregatedFollowers": 33953,
     "aggregatedLikes": 238991,
     "aggregatedViews": 2013922,
-    "timestamp": "2026-12-02T16:59:53+01:00"
+    "timestamp": "2026-12-03T13:03:06+01:00"
   }
 }
