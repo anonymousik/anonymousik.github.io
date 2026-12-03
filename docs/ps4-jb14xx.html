@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS4 Jailbreak 14.02 — Interaktywny Przewodnik & Tarcza Anty-Update</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#111827',
+            surface2: '#1a2436',
+            psblue: '#0070d1',
+            pscyan: '#00c3ff',
+            psgold: '#f5b700',
+            pswarn: '#f97316',
+            psdanger: '#ef4444',
+            psok: '#10b981'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b0f17;
+      color: #e5e7eb;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #0070d1 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(0, 112, 209, 0.35);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0f17; }
+    ::-webkit-scrollbar-thumb { background: #263349; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374966; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pscyan/30 selection:text-white">
+
+  <!-- Top Alert Banner -->
+  <div class="bg-amber-950/70 border-b border-amber-500/30 text-amber-200 text-xs sm:text-sm py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">UWAGA KRYTYCZNA</span>
+        <span>Nie aktualizuj konsol z niższych OFW (np. 9.00, 11.00, 13.52) do 14.02 — brak programowego downgrade'u (tylko ingerencja sprzętowa Syscon/NOR).</span>
+      </div>
+      <span class="font-mono text-xs text-amber-300/90">OFW 14.02 • Slopkit + Afterglow • GoldHEN v2.4b18.14</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-surface/70 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-psblue to-pscyan flex items-center justify-center font-extrabold text-white shadow-lg shadow-psblue/30">
+            PS4
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              PS4 Scene Codex <span class="text-pscyan font-semibold text-sm sm:text-base">/ OFW 14.02 Edition</span>
+            </h1>
+            <p class="text-xs text-slate-400">
+              Zweryfikowany przewodnik WebKit + Afterglow, auto-loaderów, sklepów PKG/PKGi, blokad aktualizacji (Cold Boot &amp; Rest Mode) i diagnostyki
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Sekcje przewodnika">
+        <button data-tab="shield" class="nav-btn tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+          🛡️ Tarcza Anty-Update
+        </button>
+        <button data-tab="autoload" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition cursor-pointer">
+          ⚡ Auto-Loadery &amp; JB
+        </button>
+        <button data-tab="audit" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition cursor-pointer">
+          ✅ Audyt i Korekty
+        </button>
+        <button data-tab="exploits" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition cursor-pointer">
+          🧬 Exploity &amp; GoldHEN
+        </button>
+        <button data-tab="homebrew" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition cursor-pointer">
+          📦 Sklepy PKG &amp; Homebrew
+        </button>
+        <button data-tab="troubleshoot" class="nav-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap transition cursor-pointer">
+          🔧 Błędy i Naprawa
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== TAB 1: ANTI-UPDATE SHIELD ==================== -->
+    <section id="tab-shield" class="tab-panel space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-pscyan">Wielowarstwowa ochrona przed ukrytym PUP / Hidden Update</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">
+              Ochrona przed aktualizacją w czasie Cold Restartów oraz Trybu Spoczynku
+            </h2>
+            <p class="text-sm text-slate-400 mt-1 max-w-3xl">
+              Po pełnym restarcie (Cold Boot) konsola wraca do niezmodyfikowanego OFW, zanim załadujesz exploit — blokada wbudowana w GoldHEN wtedy nie działa. Łącz wiele warstw naraz i weryfikuj postęp interaktywną checklistą.
+            </p>
+          </div>
+          <div class="bg-surface2 border border-slate-700/70 rounded-xl p-4 min-w-[230px]">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+              <span>Gotowość Tarczy</span>
+              <span id="shield-score" class="font-mono font-bold text-pscyan">0 / 5</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="shield-bar" class="h-full bg-gradient-to-r from-psblue via-pscyan to-psok transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="shield-status-text" class="text-[11px] text-slate-400 mt-2">Zaznacz wykonane warstwy poniżej.</p>
+          </div>
+        </div>
+
+        <!-- 5 Interactive Shield Layers -->
+        <div id="shield-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6"></div>
+      </div>
+
+      <!-- Domains & /update/ Block Box -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-base sm:text-lg font-bold text-white">Lista domen Sony do blokady (Pi-hole / OpenWRT / Router)</h3>
+              <button id="copy-domains-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-psblue/20 hover:bg-psblue/30 text-pscyan border border-pscyan/30 transition cursor-pointer">
+                Kopiuj listę
+              </button>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">
+              Publiczne DNS-y bywają blokowane lub nadpisywane przez ISP/router. Filtrowanie na poziomie sieci lokalnej zabezpiecza również urządzenia przed i po restarcie.
+            </p>
+            <pre id="sony-domains-box" class="bg-obsidian border border-slate-800 rounded-xl p-4 text-xs text-emerald-300 overflow-x-auto leading-relaxed">*.playstation.com
+*.playstation.net
+*.playstation.org
+scea.com
+sonyentertainmentnetwork.com
+gs2.sonycoment.loris-e.llnwd.net
+sonygst.s.llnwi.net
+gs2.ww.prod.dl.playstation.net.edgesuite.net</pre>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-white mb-3">Katalog <code class="text-pscyan">/update/</code> i zablokowanie zapisu PUP</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex gap-2.5">
+              <span class="text-pscyan font-bold">01.</span>
+              <span>Jeśli konsola miała wcześniej kontakt z siecią, sprawdź w <strong class="text-white">PS4-Xplorer</strong> (lub FTP) katalog <code class="text-amber-300">/update/</code> i usuń ewentualny pobrany plik <code class="text-amber-300">PS4UPDATE.PUP</code> / pliki tymczasowe.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-pscyan font-bold">02.</span>
+              <span>Payload blokujący aktualizacje tworzy w <code class="text-amber-300">/update/</code> katalogi <code class="text-amber-300">PS4UPDATE.PUP</code> oraz <code class="text-amber-300">PS4UPDATE.PUP.TEMP</code> bez uprawnień zapisu, blokując pobieranie paczek systemowych (nie blokuje patchy gier).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="text-pscyan font-bold">03.</span>
+              <span>Na OFW 14.02 najpewniejszą ochroną podczas Cold Bootu pozostaje połączenie: <strong class="text-white">zmiana NP Environment</strong> (np. na <code class="text-pscyan">noupdt123</code>), <strong class="text-white">brak podtrzymywania sieci w Rest Mode</strong> oraz <strong class="text-white">praca offline po zapisaniu Cache Offline</strong>.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AUTOLOADERS & AUTO-JB ==================== -->
+    <section id="tab-autoload" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-pscyan">Automatyzacja aktywacji po restarcie i starcie przeglądarki</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">
+            Automatyczne ładowanie exploita JB w przeglądarce i zmodyfikowane loadery GoldHEN
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Jak działa automatyczny start łańcucha przeglądarkowego, jak bezpiecznie kolejkować ładunki w GoldHEN oraz na co uważać przy modyfikowanych loaderach i wczesnych kompilacjach na OFW 14.02.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-surface2/70 border border-slate-700/70 rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">1. Automatyczny start exploita po otwarciu przeglądarki</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-psblue/20 text-pscyan">afterglow-web / WebKitty</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Host <strong class="text-white">afterglow-web</strong> oferuje opcję <code class="text-pscyan">autostart</code> oraz buforowanie offline (<code class="text-pscyan">cache.appcache</code>), dzięki czemu po wejściu na stronę startową skrypt uruchamia łańcuch bez ręcznego klikania kolejnych kroków.
+            </p>
+            <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
+              <li><strong class="text-white">Referrer Guard w jb.js:</strong> chroni przed przypadkowym wyzwoleniem exploita przy automatycznym przywracaniu ostatniej karty przeglądarki po awarii lub restarcie.</li>
+              <li><strong class="text-white">Cache Offline + Instrukcja obsługi:</strong> po jednorazowym zapisaniu plików w pamięci przeglądarki (lub przez lokalny serwer na ESP32-S2/C3 przez <em>Ustawienia &gt; Instrukcja obsługi</em>) aktywacja działa bez dostępu do internetu.</li>
+              <li><strong class="text-white">Praktyczna wskazówka:</strong> przed testem autostartu zamknij inne karty i wyczyść dane witryn, aby uniknąć wyścigów pamięci i błędów braku pamięci.</li>
+            </ul>
+          </div>
+
+          <div class="bg-surface2/70 border border-slate-700/70 rounded-xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">2. Zmodyfikowane loadery GoldHEN, AutoRun i wtyczki .prx</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Uwaga na 14.00–14.02</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              W GoldHEN dostępny jest mechanizm kolejkowania ładunków (<strong class="text-white">Utilities &gt; Payloads &gt; Launchpad &gt; AutoRun queue</strong>) oraz ładowanie wtyczek <code class="text-pscyan">.prx</code> (<em>Plugin Settings &gt; Enable Plugins Loader</em>).
+            </p>
+            <ul class="text-xs sm:text-sm text-slate-300 space-y-2 list-disc list-inside">
+              <li><strong class="text-white">Ograniczenie BinLoadera na 14.xx:</strong> wbudowany BinLoader (port 9090) na 14.00–14.02 potrafi przyjąć plik, lecz go nie uruchamia — dlatego wtyczki <code class="text-pscyan">.prx</code> i menu hosta są znacznie pewniejsze.</li>
+              <li><strong class="text-white">Auto-uruchamianie payloadów / zmodyfikowane loadery:</strong> jeśli po włączeniu auto-uruchamiania payloadu konsola zaczyna zawieszać się tuż po aktywacji HEN, usuń problematyczny ładunek z <code class="text-amber-300">/data/payloads/</code> (np. przez <em>PS4-Xplorer</em> lub FTP) i zweryfikuj zgodność kompilacji z 14.02.</li>
+              <li><strong class="text-white">Prawdziwy „cold auto-boot” bez przeglądarki:</strong> pełna automatyzacja po kablu LAN (PPPwn z Luckfox Pico / Raspberry Pi) dotyczy starszych firmware (7.00–11.00), nie 14.02.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AUDIT & CORRECTIONS ==================== -->
+    <section id="tab-audit" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Weryfikacja materiałów źródłowych i korekty techniczne</h2>
+        <p class="text-sm text-slate-400 mb-6">
+          Porównanie popularnych zapisów z poradników z końca listopada 2026 roku ze zweryfikowanym stanem technicznym dla OFW 14.02.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-300 bg-surface2/70">
+                <th class="py-3 px-4 font-semibold">Obszar</th>
+                <th class="py-3 px-4 font-semibold">Spotykany zapis</th>
+                <th class="py-3 px-4 font-semibold">Stan zweryfikowany (14.02)</th>
+                <th class="py-3 px-4 font-semibold">Zalecana korekta</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: EXPLOITS & GOLDHEN ==================== -->
+    <section id="tab-exploits" class="tab-panel hidden space-y-6">
+      <!-- Interactive Firmware Selector -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Dobór łańcucha exploitów i GoldHEN do wersji OFW</h2>
+            <p class="text-sm text-slate-400 mt-1">Wybierz zakres oprogramowania konsoli, aby zobaczyć rekomendowany łańcuch i uwagi.</p>
+          </div>
+          <select id="fw-selector" class="bg-surface2 border border-slate-600 text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-pscyan cursor-pointer">
+            <option value="14.00-14.02" selected>OFW 14.00 – 14.02 (Najnowsze)</option>
+            <option value="13.00-13.52">OFW 13.00 – 13.52</option>
+            <option value="12.00-12.52">OFW 12.00 – 12.52</option>
+            <option value="9.00-11.02">OFW 9.00 – 11.02</option>
+            <option value="6.70-6.72">OFW 6.70 – 6.72</option>
+            <option value="4.50-5.07">OFW 4.50 – 5.07</option>
+          </select>
+        </div>
+
+        <div id="fw-recommendation-card" class="bg-surface2/80 border border-psblue/40 rounded-xl p-5 space-y-2"></div>
+      </div>
+
+      <!-- GoldHEN & Alternative HEN -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <span class="text-xs font-mono text-psgold uppercase">Enabler rekomendowany dla 14.02</span>
+          <h3 class="text-lg font-bold text-white">GoldHEN v2.4b18.14 (SiSTRO)</h3>
+          <p class="text-sm text-slate-300">
+            Rekomendowana wersja dla OFW 14.02 (poprzednia <code class="text-pscyan">v2.4b18.13</code> dodała obsługę 14.00). Publiczne repozytorium GitHub zatrzymało się na <code class="text-slate-400">v2.3</code> — nowe wydania publikowane są przez kanały autora oraz zaufane hosty.
+          </p>
+          <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5">
+            <div class="font-semibold text-amber-300">Znane ograniczenia wczesnych wydań na 14.00–14.02:</div>
+            <div>• BinLoader przyjmuje ładunek, ale go nie uruchamia — używaj wtyczek <code class="text-pscyan">.prx</code>.</div>
+            <div>• Zgłaszano problemy z ponownym łączeniem FTP po rozłączeniu sesji.</div>
+            <div>• Zamykaj aplikacje takie jak Apollo, Itemzflow czy Orbis Toolbox przed przejściem w Rest Mode.</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <span class="text-xs font-mono text-pscyan uppercase">Alternatywa Open-Source</span>
+          <h3 class="text-lg font-bold text-white">Scene-Collective / ps4-hen</h3>
+          <p class="text-sm text-slate-300">
+            Otwartoźródłowy HEN rozwijany m.in. z udziałem Al-Azif, z oficjalnym wsparciem dla 14.02. W repozytorium <code class="text-pscyan">afterglow-web</code> dostępny jest poprawiony plik <code class="text-pscyan">hen.bin</code> (<code class="text-xs">pre-release-main-182</code>, MD5: <code class="text-xs">6417a84a72f9c7988f0e33b3ae190542</code>).
+          </p>
+          <div class="bg-obsidian/80 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-1.5">
+            <div class="font-semibold text-emerald-300">Kluczowa poprawka dla 14.00–14.02:</div>
+            <div>• Korekta offsetu funkcji <code class="text-pscyan">sceSblPfsSetKeys</code> z błędnego <code class="text-rose-300">0x006272B0</code> na <code class="text-emerald-300">0x00627270</code>, co eliminuje zawieszanie gier i aplikacji przy starcie.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PKG STORES (PKGi-LIKE) & HOMEBREW ==================== -->
+    <section id="tab-homebrew" class="tab-panel hidden space-y-6">
+      <!-- PKGi & Alternative Stores Explainer -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-pscyan">Pobieranie i instalacja paczek bezpośrednio na PS4</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">
+            Metody typu PKGi, nieoficjalne sklepy PKG (Jobee'sLair, NULL_store) i bezpieczna instalacja
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Użytkownicy szukający na PS4 wygodnego klienta w stylu znanego z innych konsol <em>PKGi</em> (pobieranie i instalacja paczek bezpośrednio na urządzeniu) korzystają z nowoczesnych menedżerów katalogów/pobrań oraz narzędzi zdalnych.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="bg-surface2/80 border border-slate-700/70 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-white">Jobee'sLair (np. 1.2.1 / 1.2.x)</div>
+            <p class="text-slate-300">
+              Aplikacja sklepowa na PS4 (własny silnik <em>JoUI</em>, rozpakowywanie archiwów <em>RAR/7z/ZIP</em> na konsoli przez <em>JoRAR</em>, pobieranie w tle po zamknięciu aplikacji oraz karta Homebrew). Wspiera konta debridowe lub wolniejsze pobieranie z hostów z odliczaniem (bez obsługi captcha na PS4).
+            </p>
+            <p class="text-amber-300/90 text-xs">
+              Wskazówka: jeśli aktualizacja zgłasza blokadę przez aktywny downloader, wykonaj pełny restart (nie Rest Mode), uruchom GoldHEN i ponów aktualizację.
+            </p>
+          </div>
+
+          <div class="bg-surface2/80 border border-slate-700/70 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-white">NULL_store (lastrowcritic)</div>
+            <p class="text-slate-300">
+              Katalog i menedżer pobierania torrentów dla konsol z aktywnym HEN, wyposażony w opcjonalny proces w tle (<em>Background Service / worker</em>) pozwalający kontynuować pobieranie po wyjściu ze sklepu oraz instalować pobrane paczki PKG.
+            </p>
+            <p class="text-slate-400 text-xs">
+              Wymaga aktywnego HEN, odpowiedniej ilości wolnego miejsca oraz zachowania ostrożności sieciowej.
+            </p>
+          </div>
+
+          <div class="bg-surface2/80 border border-slate-700/70 rounded-xl p-4 space-y-2">
+            <div class="font-bold text-white">Jak bezpiecznie pobierać i instalować PKG na 14.02</div>
+            <ul class="text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Weryfikuj zgodność paczki z wersją firmware/backportem oraz upewnij się, że masz zapas miejsca (szczególnie przy rozpakowywaniu archiwów).</li>
+              <li>Do instalacji lokalnych/LAN bez zewnętrznego dostępu sieciowego sprawdzają się także <strong>DirectPackageInstaller</strong> (tryb Proxy) oraz <strong>PS-MTP-Explorer</strong> po kablu USB.</li>
+              <li>Zawsze utrzymuj aktywne warstwy blokujące aktualizacje systemowe Sony.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Homebrew & Payloaders Catalog -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Katalog aplikacji homebrew, sklepów i payloaderów</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Filtruj po kategorii lub wyszukaj narzędzie po nazwie albo zastosowaniu.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select id="hb-category-filter" class="bg-surface2 border border-slate-700 text-white text-xs sm:text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pscyan cursor-pointer">
+              <option value="all">Wszystkie kategorie</option>
+              <option value="store">Sklepy PKG i pobieranie</option>
+              <option value="files">Pliki i transfery</option>
+              <option value="system">Zapisy, kody i sieć</option>
+              <option value="media">Media, audio, emulacja i Linux</option>
+              <option value="payloads">PayLoadery i sendery</option>
+            </select>
+            <input id="hb-search" type="text" placeholder="Szukaj (np. Jobee, NULL, MTP, OrbisWeb, DirectPackage)..."
+              class="bg-surface2 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm rounded-xl px-4 py-2.5 w-full sm:w-72 focus:outline-none focus:border-pscyan" />
+          </div>
+        </div>
+
+        <div id="homebrew-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: TROUBLESHOOTING ==================== -->
+    <section id="tab-troubleshoot" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Diagnostyka błędów i procedury awaryjne</h2>
+            <p class="text-sm text-slate-400 mt-1">Wyszukaj kod błędu lub komunikat (np. <code class="text-pscyan">handles</code>, <code class="text-pscyan">CE-36329-3</code>, <code class="text-pscyan">CE-30391-6</code>, <code class="text-pscyan">FTP</code>, <code class="text-pscyan">BinLoader</code>).</p>
+          </div>
+          <input id="err-search" type="text" placeholder="Filtruj błędy..."
+            class="bg-surface2 border border-slate-700 text-white placeholder-slate-500 text-sm rounded-xl px-4 py-2.5 w-full sm:w-72 focus:outline-none focus:border-pscyan" />
+        </div>
+
+        <div id="errors-list" class="space-y-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-surface/60 py-5 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>PS4 Scene Codex — Kompendium wiedzy o jailbreaku, automatycznych loaderach, sklepach PKG i ochronie OFW.</span>
+      <span class="font-mono text-slate-500">Materiały edukacyjne i techniczne • Brak linków do piractwa</span>
+    </div>
+  </footer>
+
+  <script>
+    const shieldLayers = [
+      {
+        id: 'rest-mode-net',
+        layer: 'Warstwa 1 • Tryb Spoczynku',
+        title: 'Wyłącz podtrzymywanie sieci w Rest Mode',
+        desc: 'Ustawienia > Ustawienia oszczędzania energii > Ustaw funkcje dostępne w trybie spoczynku: odznacz „Zachowaj połączenie z internetem” (oraz włącz wstrzymywanie aplikacji). W spoczynku bez aktywnego HEN konsola może pobrać PUP mimo wyłączonych auto-aktualizacji.'
+      },
+      {
+        id: 'auto-dl',
+        layer: 'Warstwa 2 • Automatyczne pobieranie',
+        title: 'Wyłącz automatyczne pobieranie aktualizacji systemu i aplikacji',
+        desc: 'Ustawienia > System > Automatyczne pobieranie: odznacz „Pliki aktualizacji oprogramowania systemowego” oraz „Zainstaluj automatycznie” (a także aktualizacje aplikacji, które mogą kolidować z FPKG).'
+      },
+      {
+        id: 'np-env',
+        layer: 'Warstwa 3 • Trwałe NP Environment (Cold Boot)',
+        title: 'Zmień NP Environment na wartość inną niż sp-int (np. noupdt123)',
+        desc: 'W GoldHEN włącz pełne Debug Settings, przejdź do Ustawienia > Debug Settings > PlayStation Network > NP Environment i zmień „np” na np. noupdt123 (nie ustawiaj sp-int). Ustawienie utrzymuje się po restarcie i zmianie sieci (warto skontrolować po ciężkim Kernel Panic).'
+      },
+      {
+        id: 'update-folder',
+        layer: 'Warstwa 4 • Katalog /update/',
+        title: 'Wyczyść /update/ z ewentualnych plików PS4UPDATE.PUP',
+        desc: 'Sprawdź w PS4-Xplorer lub po FTP katalog /update/ i usuń wszelkie pobrane paczki PUP / pliki tymczasowe, a w razie potrzeby użyj payloadu blokującego aktualizacje.'
+      },
+      {
+        id: 'offline-dns',
+        layer: 'Warstwa 5 • DNS / Blokada sieciowa / Offline',
+        title: 'Skonfiguruj DNS (np. 62.210.38.117), zapisz Cache Offline i odetnij sieć',
+        desc: 'Po zapisaniu Cache Offline w przeglądarce najlepiej całkowicie odłączyć konsolę od internetu lub zablokować domeny Sony na routerze/Pi-hole. Pamiętaj, że część ISP blokuje lub omija ręczne serwery DNS.'
+      }
+    ];
+
+    const auditRows = [
+      {
+        area: 'Adres WebKitty',
+        wrong: 'Podawanie https://webkitty.arabpixel.net/',
+        verified: 'Oficjalny adres to http://webkitty.arabpixel.net/ (HTTP); zapasowo arabpixel.gitlab.io/WebKitty',
+        fix: 'Wpisuj dokładnie http:// dla WebKitty oraz https://well0nez.github.io/afterglow-web/ (z zerem w well0nez).'
+      },
+      {
+        area: '„pwndrive” na 14.02',
+        wrong: 'Sugestia, że zwykły pendrive sam uruchomi JB na 14.02',
+        verified: 'exfathax.img („pwndrive”) dotyczy wyłącznie luki exFAT na OFW 9.00; na 12.00–14.02 rolę fizycznego modułu offline pełnią ESP32-S2/C3.',
+        fix: 'Pendrive exFAT na 14.02 służy do plików .pkg / danych, a automatyzację offline realizuje Cache Offline lub ESP32-S2/C3.'
+      },
+      {
+        area: 'Payload Guest (Linux)',
+        wrong: 'Zrzut ekranu z ładunkami payload-1200-1gb-pro.bin … 4gb-pro.bin',
+        verified: 'To ładunki dla starszego OFW 12.00; na 14.02 wymagane są pliki dopasowane do 14.02 (np. linux-2048mb-14.02.bin).',
+        fix: 'Podmień pliki w /data/payloads/ na kompilacje wspierające OFW 14.02.'
+      },
+      {
+        area: 'BinLoader i FTP na 14.02',
+        wrong: 'Założenie, że wszystkie funkcje GoldHEN działają na 14.02 bez zmian',
+        verified: 'Na 14.00–14.02 BinLoader przyjmuje plik, lecz go nie wykonuje; zgłaszano też problemy z ponownym łączeniem FTP.',
+        fix: 'Używaj wtyczek .prx, menu hosta oraz narzędzi takich jak DirectPackageInstaller (Proxy) lub PS-MTP-Explorer.'
+      },
+      {
+        area: 'Błąd „handles are NOT defused”',
+        wrong: 'Brak ostrzeżenia przed zamknięciem przeglądarki',
+        verified: 'Zamknięcie przeglądarki przy tym komunikacie wywołuje fo_close -> apmclose i trwałe zawieszenie.',
+        fix: 'Nie zamykaj przeglądarki — wykonaj twardy restart przytrzymując przycisk zasilania ok. 10 sekund.'
+      }
+    ];
+
+    const fwGuides = {
+      '14.00-14.02': {
+        title: 'OFW 14.00 – 14.02: Slopkit + Afterglow oraz GoldHEN v2.4b18.14',
+        chain: 'Przeglądarka (WebKit Slopkit) + Afterglow (jądro, 11 obsługiwanych wersji 12.00–14.02) + GoldHEN v2.4b18.14 (lub załatany ps4-hen).',
+        notes: 'Modyfikacja nietrwała po pełnym wyłączeniu; podtrzymywana przez Rest Mode. Uruchamiaj po zimnym starcie (bez wybudzania ze spoczynku). Na 14.02 brak publicznego gotowego ISO BD-JB w momencie startu Afterglow.'
+      },
+      '13.00-13.52': {
+        title: 'OFW 13.00 – 13.52: Slopkit + Relapse / Netctrl / Afterglow',
+        chain: 'WebKit (WebKitty / Afterglow / Karo) lub alternatywy (PS Vue After Free, Lua, BD-JB do 13.00 z Poopsploit).',
+        notes: 'Nie aktualizuj do 14.02 — zostań na obecnym OFW i stosuj pełną ochronę przed aktualizacjami.'
+      },
+      '12.00-12.52': {
+        title: 'OFW 12.00 – 12.52: Slopkit + Lapse / Netctrl / Relapse / Afterglow',
+        chain: 'WebKitty / Afterglow; Lapse (9.00–12.52) bywa stabilniejszy od Poopsploit (12.50–13.00).',
+        notes: 'Dostępne także hosty offline, ESP32 oraz dedykowane ładunki Linuksa dla właściwego OFW.'
+      },
+      '9.00-11.02': {
+        title: 'OFW 9.00 – 11.02: Lapse / Netctrl / PPPwn / ExFATHax (9.00)',
+        chain: 'WebKit (WebKitty / Karo) lub PPPwn po Ethernet (7.00–11.00, np. Luckfox Pico / Raspberry Pi); na 9.00 także pOOBs4 + exfathax.img.',
+        notes: 'Najbardziej rozbudowane opcje automatyzacji sprzętowej po kablu sieciowym dotyczą starszych OFW.'
+      },
+      '6.70-6.72': {
+        title: 'OFW 6.70 – 6.72: Bad Hoist + sleirsgoevy kexploit',
+        chain: 'WebKitty / Karo / hosty offline / ESP32.',
+        notes: 'Bardzo wysoka stabilność; nie ma powodu aktualizować wyżej dla samego jailbreaka.'
+      },
+      '4.50-5.07': {
+        title: 'OFW 4.50 – 5.07: Have A Bad Time + BPF Double Free',
+        chain: 'WebKitty / hosty offline / ESP32 (5.05 uchodzi za jedno ze „złotych” wydań).',
+        notes: 'Wysoka stabilność; zachowaj obecne oprogramowanie.'
+      }
+    };
+
+    const homebrewItems = [
+      {
+        name: "Jobee'sLair (seria 1.2.x / 1.2.1)",
+        cat: 'store',
+        badge: 'Sklep PKG / Katalog',
+        desc: 'Aplikacja sklepowa na PS4 z własnym silnikiem JoUI, wbudowanym rozpakowywaniem archiwów RAR/7z/ZIP na konsoli (JoRAR), pobieraniem w tle po zamknięciu aplikacji oraz zakładką Homebrew. Wspiera konta debridowe lub pobieranie z hostów z odliczaniem.',
+        tip: 'Gdy aktualizacja zgłasza blokadę przez aktywny proces pobierania, zrestartuj konsolę w pełni (nie Rest Mode), włącz GoldHEN i ponów aktualizację.'
+      },
+      {
+        name: 'NULL_store (lastrowcritic)',
+        cat: 'store',
+        badge: 'Katalog / Torrenty PKG',
+        desc: 'Narzędzie katalogowe i menedżer pobierania torrentów dla konsol z aktywnym HEN, z opcją uruchomienia usługi w tle (worker) kontynuującej pobieranie po zamknięciu aplikacji oraz instalacją paczek PKG.',
+        tip: 'Pilnuj wolnego miejsca na dysku i stosuj pełne blokady aktualizacji systemowych.'
+      },
+      {
+        name: 'Podejście PKGi i zdalne instalatory PKG',
+        cat: 'store',
+        badge: 'Bezpośrednie PKG / LAN',
+        desc: 'Wygodne pobieranie i instalowanie paczek bez użycia dużego pendrive’a exFAT. Do instalacji przez sieć lokalną (w tym w trybie Proxy bez internetu na PS4) świetnie sprawdza się DirectPackageInstaller.',
+        tip: 'Weryfikuj zgodność paczki z wersją firmware/backportem przed instalacją.'
+      },
+      {
+        name: 'PS4-Xplorer 2.0 (v2.09 / v2.10)',
+        cat: 'files',
+        badge: 'Menedżer plików • 14.02',
+        desc: 'Podstawowy menedżer plików dla dysku wewnętrznego i USB (wydanie 2.10 z listopada 2026 wspiera FW aż do 14.02). Niezbędny do porządkowania plików i sprawdzania katalogu /update/.',
+        tip: 'Używaj do kontroli /update/ oraz zarządzania plikami w /data/.'
+      },
+      {
+        name: 'PS-MTP-Explorer (v1.0–v3.0)',
+        cat: 'files',
+        badge: 'Android USB MTP',
+        desc: 'Łączy smartfon z Androidem kablem USB (MTP) bezpośrednio z PS4 — kopiowanie plików i instalacja .pkg bez FTP, Wi-Fi czy dużego pendrive’a exFAT.',
+        tip: 'Wymaga odpowiedniego zapasu wolnego miejsca na dysku konsoli.'
+      },
+      {
+        name: 'Apollo Save Tool (v2.3.0)',
+        cat: 'system',
+        badge: 'Zapisy gier & Konto offline',
+        desc: 'Kopie zapasowe, odszyfrowywanie, przenoszenie zapisów między profilami oraz aktywacja konta offline. Kluczowe zabezpieczenie na wypadek Kernel Panic.',
+        tip: 'Na 14.00–14.02 zamykaj aplikację przed przejściem w Rest Mode.'
+      },
+      {
+        name: 'PS4 Cheats Manager & nanoDNS',
+        cat: 'system',
+        badge: 'Kody & Lokalny DNS',
+        desc: 'Aktualizacja baz kodów/patchy z sieci lub USB oraz lokalny serwer DNS (nanoDNS) filtrujący domeny Sony po ustawieniu DNS na 127.0.0.1 / 127.0.0.2.',
+        tip: 'Na 14.02 łącz blokadę sieciową z wyłączeniem sieci i zmianą NP Environment.'
+      },
+      {
+        name: 'HearBridge PS4 v1.2.0',
+        cat: 'media',
+        badge: 'Audio Bluetooth • 14.xx',
+        desc: 'Przesył dźwięku z gier na słuchawki Bluetooth przez zgodny adapter USB (CSR8510 lub Realtek RTL8761BU). Dedykowana paczka for-14.xx omija niedziałający BinLoader przez wtyczki GoldHEN.',
+        tip: 'Usługa aktywuje się w procesie uruchomionej gry.'
+      },
+      {
+        name: 'OrbisWeb v1.00',
+        cat: 'media',
+        badge: 'Przeglądarka WPE WebKit',
+        desc: 'Nowoczesna przeglądarka dla PS4 z GoldHEN (JIT, WebAssembly, WebGL/WebGPU, karty, blokowanie reklam, obsługa rozszerzeń .crx/.xpi).',
+        tip: 'Przy niestabilności na ciężkich stronach wyłącz JIT w ustawieniach i zamknij zbędne karty.'
+      },
+      {
+        name: 'Itemzflow, RetroArch, Linux & EmuFive',
+        cat: 'media',
+        badge: 'Biblioteka, Emulacja, Linux',
+        desc: 'Zarządzanie biblioteką (Itemzflow), natywny RetroArch, PS4 Multiboot + Linux Payloads v54 (na 14.02 dedykowany linux-2048mb-14.02.bin) oraz eksperymentalny EmuFive (PS5 na PS4 Pro z rozpakowanych plików).',
+        tip: 'Zamykaj Itemzflow przed wejściem w Rest Mode na 14.00–14.02.'
+      },
+      {
+        name: 'PS4 Websrv v1.5.1 & Payload Guest',
+        cat: 'payloads',
+        badge: 'PayLoadery na PS4',
+        desc: 'PS4 Websrv uruchamia serwer HTTP na porcie 80 do wysyłania ładunków z telefonu/PC; Payload Guest pozwala odpalać pliki .bin/.elf z /data/payloads/ lub USB.',
+        tip: 'Pamiętaj o niedziałającym BinLoaderze na 14.00–14.02 i używaj ładunków zgodnych z 14.02.'
+      },
+      {
+        name: 'PS4-PS5-Payloads-Sender, Nexus & DirectPackageInstaller',
+        cat: 'payloads',
+        badge: 'Sendery PC / Android / PKG',
+        desc: 'Narzędzia do wysyłania ładunków i paczek .pkg po sieci lokalnej (Windows, Linux, macOS, Android).',
+        tip: 'Tryb Proxy w DirectPackageInstaller pozwala instalować paczki bez wystawiania konsoli na zewnętrzny internet.'
+      }
+    ];
+
+    const errorItems = [
+      {
+        code: 'the handles are NOT defused / brak reakcji > 45 s',
+        severity: 'KRYTYCZNY',
+        cause: 'Niesprzątnięte deskryptory jądra lub zawieszenie procesu podczas wyścigu pamięci w Afterglow.',
+        fix: 'NIE zamykaj przeglądarki (grozi fo_close -> apmclose i zawieszeniem systemu). Przytrzymaj przycisk zasilania PS4 przez ok. 10 sekund, aby wykonać twardy restart.'
+      },
+      {
+        code: 'CE-36329-3 / natychmiastowe wyłączenie przy starcie',
+        severity: 'WYSOKI',
+        cause: 'Wyścig alokacji w jądrze (Kernel Panic) lub błędna data/godzina (np. przez baterię CR2032).',
+        fix: 'Uruchamiaj exploit wyłącznie po zimnym starcie (nie z Rest Mode), wyczyść dane przeglądarki, skoryguj zegar/synchronizację zegara w GoldHEN lub sprawdź host WebKitty.'
+      },
+      {
+        code: 'exploit failed - please retry / Not enough memory',
+        severity: 'NISKI',
+        cause: 'Błąd na etapie WebKit przed modyfikacją jądra lub przepełniona pamięć podręczna / otwarte karty.',
+        fix: 'Zamknij inne karty, wyczyść pliki cookie, dane witryn i historię, a następnie otwórz przeglądarkę ponownie.'
+      },
+      {
+        code: 'Niechciana aktualizacja w Rest Mode lub zawieszenie po wybudzeniu',
+        severity: 'WYSOKI',
+        cause: 'Aktywna sieć w trybie spoczynku (szczególnie po Cold Boot bez aktywnego HEN) lub usypiane dyski/aplikacje w tle.',
+        fix: 'Odłącz sieć przed Rest Mode / wyłącz podtrzymywanie sieci w spoczynku, ustaw NP Environment (np. noupdt123) i zamykaj Apollo, Itemzflow oraz Orbis Toolbox przed uśpieniem.'
+      },
+      {
+        code: 'CE-36434-0 / CE-30391-6 / CE-34878-0',
+        severity: 'ŚREDNI',
+        cause: 'Niezgodność aktualizacji z bazą gry (CE-36434-0), błąd weryfikacji/backportu/zegara (CE-30391-6) lub crash aplikacji/JIT/pamięci (CE-34878-0).',
+        fix: 'Dopasuj łatkę do wersji bazowej gry, zsynchronizuj zegar w GoldHEN, sprawdź backport i w OrbisWeb wyłącz JIT przy ciężkich stronach.'
+      },
+      {
+        code: 'BinLoader (port 9090) na 14.00–14.02 lub ponowne łączenie FTP',
+        severity: 'ŚREDNI',
+        cause: 'Wczesne ograniczenia wsparcia 14.00–14.02 w GoldHEN (BinLoader przyjmuje plik bez wykonania; problemy z ponownym połączeniem FTP).',
+        fix: 'Korzystaj z wtyczek .prx (np. HearBridge for-14.xx), menu hosta, DirectPackageInstaller lub PS-MTP-Explorer po kablu USB.'
+      }
+    ];
+
+    // Tabs logic
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        navButtons.forEach((b) => {
+          b.classList.remove('tab-active', 'text-white');
+          b.classList.add('text-slate-300');
+        });
+        btn.classList.add('tab-active', 'text-white');
+        btn.classList.remove('text-slate-300');
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // Shield checklist logic
+    const storageKey = 'ps4_1402_shield_v1';
+    const savedState = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    const checklistEl = document.getElementById('shield-checklist');
+    const scoreEl = document.getElementById('shield-score');
+    const barEl = document.getElementById('shield-bar');
+    const statusTextEl = document.getElementById('shield-status-text');
+
+    function updateShieldProgress() {
+      const checkedCount = shieldLayers.filter((item) => Boolean(savedState[item.id])).length;
+      const total = shieldLayers.length;
+      const pct = Math.round((checkedCount / total) * 100);
+      scoreEl.textContent = `${checkedCount} / ${total}`;
+      barEl.style.width = `${pct}%`;
+
+      if (checkedCount === 0) {
+        statusTextEl.textContent = 'Brak aktywnych warstw — ryzyko przypadkowej aktualizacji.';
+      } else if (checkedCount < total) {
+        statusTextEl.textContent = 'Częściowa ochrona — uzupełnij pozostałe warstwy.';
+      } else {
+        statusTextEl.textContent = 'Pełna 5-warstwowa tarcza gotowa (Cold Boot + Rest Mode).';
+      }
+      localStorage.setItem(storageKey, JSON.stringify(savedState));
+    }
+
+    shieldLayers.forEach((item) => {
+      const isChecked = Boolean(savedState[item.id]);
+      const card = document.createElement('label');
+      card.className = `flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
+        isChecked ? 'bg-emerald-950/25 border-emerald-500/40' : 'bg-surface2/60 border-slate-700/70 hover:border-slate-500'
+      }`;
+      card.innerHTML = `
+        <input type="checkbox" ${isChecked ? 'checked' : ''} class="mt-1 h-4 w-4 accent-emerald-400 cursor-pointer" />
+        <div class="space-y-1">
+          <div class="text-[11px] font-mono text-pscyan">${item.layer}</div>
+          <div class="text-sm font-bold text-white">${item.title}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+        </div>
+      `;
+      const input = card.querySelector('input');
+      input.addEventListener('change', () => {
+        savedState[item.id] = input.checked;
+        card.className = `flex items-start gap-3.5 p-4 rounded-xl border transition cursor-pointer ${
+          input.checked ? 'bg-emerald-950/25 border-emerald-500/40' : 'bg-surface2/60 border-slate-700/70 hover:border-slate-500'
+        }`;
+        updateShieldProgress();
+      });
+      checklistEl.appendChild(card);
+    });
+    updateShieldProgress();
+
+    // Copy domains button
+    const copyBtn = document.getElementById('copy-domains-btn');
+    const domainsBox = document.getElementById('sony-domains-box');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(domainsBox.textContent.trim());
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = 'Skopiowano!';
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      } catch {
+        copyBtn.textContent = 'Zaznacz ręcznie';
+      }
+    });
+
+    // Audit table
+    const auditBody = document.getElementById('audit-table-body');
+    auditRows.forEach((row) => {
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-slate-800/30 transition';
+      tr.innerHTML = `
+        <td class="py-3.5 px-4 font-semibold text-white align-top">${row.area}</td>
+        <td class="py-3.5 px-4 text-rose-300/90 align-top">${row.wrong}</td>
+        <td class="py-3.5 px-4 text-slate-300 align-top">${row.verified}</td>
+        <td class="py-3.5 px-4 text-emerald-300 align-top">${row.fix}</td>
+      `;
+      auditBody.appendChild(tr);
+    });
+
+    // Firmware selector
+    const fwSelector = document.getElementById('fw-selector');
+    const fwCard = document.getElementById('fw-recommendation-card');
+    function renderFwGuide() {
+      const data = fwGuides[fwSelector.value];
+      fwCard.innerHTML = `
+        <h3 class="text-base sm:text-lg font-bold text-white">${data.title}</h3>
+        <p class="text-xs sm:text-sm text-pscyan font-mono">${data.chain}</p>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">${data.notes}</p>
+      `;
+    }
+    fwSelector.addEventListener('change', renderFwGuide);
+    renderFwGuide();
+
+    // Homebrew catalog
+    const hbGrid = document.getElementById('homebrew-grid');
+    const hbCategoryFilter = document.getElementById('hb-category-filter');
+    const hbSearch = document.getElementById('hb-search');
+
+    function renderHomebrew() {
+      const cat = hbCategoryFilter.value;
+      const q = hbSearch.value.trim().toLowerCase();
+      const filtered = homebrewItems.filter((item) => {
+        const matchesCat = cat === 'all' || item.cat === cat;
+        const matchesQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.tip.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      hbGrid.innerHTML = filtered.length
+        ? filtered.map((item) => `
+          <article class="bg-surface2/75 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-bold text-white">${item.name}</h4>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-psblue/20 text-pscyan whitespace-nowrap">${item.badge}</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="text-xs text-amber-200/90 bg-obsidian/70 border border-slate-800 rounded-lg p-2.5">
+              <strong class="text-amber-300">Wskazówka:</strong> ${item.tip}
+            </div>
+          </article>
+        `).join('')
+        : '<div class="col-span-full text-center text-sm text-slate-400 py-8">Brak wyników pasujących do wybranych filtrów.</div>';
+    }
+
+    hbCategoryFilter.addEventListener('change', renderHomebrew);
+    hbSearch.addEventListener('input', renderHomebrew);
+    renderHomebrew();
+
+    // Errors list
+    const errorsList = document.getElementById('errors-list');
+    const errSearch = document.getElementById('err-search');
+
+    function renderErrors() {
+      const q = errSearch.value.trim().toLowerCase();
+      const filtered = errorItems.filter((item) =>
+        !q ||
+        item.code.toLowerCase().includes(q) ||
+        item.cause.toLowerCase().includes(q) ||
+        item.fix.toLowerCase().includes(q)
+      );
+
+      const badgeColor = (sev) => {
+        if (sev === 'KRYTYCZNY') return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        if (sev === 'WYSOKI') return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+        if (sev === 'ŚREDNI') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+      };
+
+      errorsList.innerHTML = filtered.length
+        ? filtered.map((item) => `
+          <div class="bg-surface2/75 border border-slate-700/70 rounded-xl p-4 sm:p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-white font-mono">${item.code}</h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded border ${badgeColor(item.severity)}">${item.severity}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400"><strong class="text-slate-200">Przyczyna:</strong> ${item.cause}</p>
+            <p class="text-xs sm:text-sm text-emerald-200/95 bg-obsidian/70 border border-slate-800 rounded-lg p-3">
+              <strong class="text-emerald-300">Rozwiązanie:</strong> ${item.fix}
+            </p>
+          </div>
+        `).join('')
+        : '<div class="text-center text-sm text-slate-400 py-8">Brak wpisów błędu spełniających kryteria wyszukiwania.</div>';
+    }
+
+    errSearch.addEventListener('input', renderErrors);
+    renderErrors();
+  </script>
+</body>
+</html>
